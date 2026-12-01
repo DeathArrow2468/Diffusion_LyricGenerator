@@ -11,7 +11,7 @@ set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 
 # Add your cluster's module loads or environment activation here if needed.
-export OLLAMA_HOST=127.0.0.1:11434
+export OLLAMA_HOST=127.0.0.1:11435
 export OLLAMA_NUM_PARALLEL=4
 
 ollama serve > "ollama-${SLURM_JOB_ID}.log" 2>&1 &
@@ -24,7 +24,7 @@ for attempt in {1..60}; do
         echo "Ollama failed to start. Check its log."
         exit 1
     }
-    if curl -fsS --max-time 1 http://127.0.0.1:11434/api/tags >/dev/null; then
+    if curl -fsS --max-time 1 http://127.0.0.1:11435/api/tags >/dev/null; then
         python -u main.py
         exit 0
     fi
