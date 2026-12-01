@@ -5,7 +5,7 @@ BASE = Path(__file__).resolve().parent
 SOURCE_CSV = BASE / "song_lyrics.csv"
 BENCHMARK_CSV = BASE / "benchmark_100.csv"
 MODE = "benchmark"                 # "benchmark" or "full"
-ROW_LIMIT = 1                     # Eligible rows selected, not raw rows. None = all.
+ROW_LIMIT = 100                     # Eligible rows selected, not raw rows. None = all.
 SAMPLE_SIZE = 100
 SAMPLE_SEED = 42
 
@@ -33,6 +33,6 @@ FLUSH_INTERVAL_SECONDS = 5
 MAX_CSV_FIELD_CHARS = 2_000_000     # Fail loudly if a source field exceeds this.
 MAX_INPUT_CHARS = 24_000            # Reject oversized model inputs, never silently slice.
 MAX_RESPONSE_BYTES = 2_000_000
-RUN_NAME = "diagnose_02"               # Change for a fresh repeat with the same model.
+RUN_NAME = "trail_02"               # Change for a fresh repeat with the same model.
 OUTPUT_ROOT = BASE / "outputs"
 TOTAL_ELIGIBLE_ROWS = None          # Optional exact full-dataset count for an estimate.
