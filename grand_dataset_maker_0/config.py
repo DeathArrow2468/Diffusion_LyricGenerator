@@ -2,7 +2,7 @@
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
-SOURCE_CSV = BASE / "grand_dataset_song_lyrics.csv"
+SOURCE_CSV = BASE / "song_lyrics.csv"
 BENCHMARK_CSV = BASE / "benchmark_100.csv"
 MODE = "benchmark"                 # "benchmark" or "full"
 ROW_LIMIT = 100                     # Eligible rows selected, not raw rows. None = all.
@@ -14,9 +14,9 @@ LANGUAGE_VALUE = "en"
 LYRICS_COLUMN = "lyrics"
 # All original columns are preserved in results. Only these metadata columns
 # are sent to the LLM when present. Missing optional columns are reported.
-PROMPT_METADATA_COLUMNS = ("tag", "description", "theme", "mood")
+PROMPT_METADATA_COLUMNS = ("tag", "features")#"description", "theme", "mood")
 
-MODEL = ""                         # REQUIRED: exact installed Ollama model tag.
+MODEL = "qwen3.8:27b"                         # REQUIRED: exact installed Ollama model tag.
 OLLAMA_URL = "http://localhost:11434"
 CONCURRENCY = 4                     # Client requests; server parallelism is separate.
 OPTIONS = {"temperature": 0.2, "seed": 42, "num_ctx": 8192, "num_predict": 256}
