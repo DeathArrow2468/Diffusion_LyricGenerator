@@ -121,6 +121,17 @@ def process(number, row):
                     raise
                 time.sleep(C.RETRY_BACKOFF_SECONDS * 2 ** (attempt - 1))
         prompt = response.get("message", {}).get("content", "").strip()
+
+        message = response.get("message", {})
+        print("RESPONSE DEBUG:", json.dumps({
+            "done": response.get("done"),
+            "done_reason": response.get("done_reason"),
+            "input_tokens": response.get("prompt_eval_count"),
+            "output_tokens": response.get("eval_count"),
+            "thinking_chars": len(message.get("thinking") or ""),
+            "answer_chars": len(message.get("content") or ""),
+        }), flush=True)
+
         if not response.get("done") or not prompt:
             raise ValueError("Incomplete or empty model response")
         if response.get("done_reason") == "length":
