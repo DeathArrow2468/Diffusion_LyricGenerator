@@ -18,7 +18,7 @@ PROMPT_METADATA_COLUMNS = ("tag", "features")#"description", "theme", "mood")
 
 MODEL = "qwen3:14b"                         # REQUIRED: exact installed Ollama model tag.
 OLLAMA_URL = "http://localhost:11435"
-CONCURRENCY = 6                     # Client requests; server parallelism is separate.
+CONCURRENCY = 4                     # Client requests; server parallelism is separate.
 OPTIONS = {"temperature": 0.2, "seed": 42, "num_ctx": 8192, "num_predict": 512}
 THINK = False                       # Omit by default; set only if model supports it.
 KEEP_ALIVE = "30m"
