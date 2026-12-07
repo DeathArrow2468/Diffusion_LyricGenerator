@@ -16,10 +16,10 @@ LYRICS_COLUMN = "lyrics"
 # are sent to the LLM when present. Missing optional columns are reported.
 PROMPT_METADATA_COLUMNS = ("tag", "features")#"description", "theme", "mood")
 
-MODEL = "qwen3:14b"                         # REQUIRED: exact installed Ollama model tag.
+MODEL = "llama3.1:8b"                         # REQUIRED: exact installed Ollama model tag.
 OLLAMA_URL = "http://localhost:11435"
 CONCURRENCY = 4                     # Client requests; server parallelism is separate.
-OPTIONS = {"temperature": 0.2, "seed": 42, "num_ctx": 8192, "num_predict": 512}
+OPTIONS = {"temperature": 0.2, "seed": 42, "num_ctx": 8192, "num_predict": 800}
 THINK = False                       # Omit by default; set only if model supports it.
 KEEP_ALIVE = "30m"
 REQUEST_TIMEOUT_SECONDS = 600
@@ -33,6 +33,6 @@ FLUSH_INTERVAL_SECONDS = 5
 MAX_CSV_FIELD_CHARS = 2_000_000     # Fail loudly if a source field exceeds this.
 MAX_INPUT_CHARS = 24_000            # Reject oversized model inputs, never silently slice.
 MAX_RESPONSE_BYTES = 2_000_000
-RUN_NAME = "qwen3_14b_trail_03_02"               # Change for a fresh repeat with the same model.
+RUN_NAME = "llama_traial_01"               # Change for a fresh repeat with the same model.
 OUTPUT_ROOT = BASE / "outputs"
 TOTAL_ELIGIBLE_ROWS = None          # Optional exact full-dataset count for an estimate.
