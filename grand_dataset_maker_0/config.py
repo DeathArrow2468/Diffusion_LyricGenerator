@@ -2,7 +2,7 @@
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
-SOURCE_CSV = BASE / "part1.csv"
+SOURCE_CSV = BASE / "part2.csv"
 BENCHMARK_CSV = BASE / "benchmark_100.csv"
 MODE = "full"                 # "benchmark" or "full"
 ROW_LIMIT = 1687100                     # Eligible rows selected, not raw rows. None = all.
